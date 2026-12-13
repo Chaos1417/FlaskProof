@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Greet{% endblock %}
+{% block content %}{% if vulnerable %}<p>Hello, {{ name|safe }}!</p>{% else %}<p>Hello, {{ name }}!</p>{% endif %}{% endblock %}

@@ -1,0 +1,56 @@
+{
+  "dependencies": [
+    {
+      "name": "html5lib",
+      "version": "1.1",
+      "skip_reason": null,
+      "vulns": []
+    },
+    {
+      "name": "beautifulsoup4",
+      "version": "4.12.3",
+      "skip_reason": null,
+      "vulns": []
+    },
+    {
+      "name": "flask",
+      "version": "2.0.1",
+      "skip_reason": null,
+      "vulns": [
+        {
+          "id": "CVE-2099-0001",
+          "fix_versions": [
+            "2.2.5",
+            "2.3.2"
+          ],
+          "aliases": [
+            "GHSA-synthetic-0001"
+          ],
+          "description": "Synthetic advisory used only as a parser fixture; no real package is affected."
+        },
+        {
+          "id": "CVE-2099-0002",
+          "fix_versions": [],
+          "aliases": [],
+          "description": "Second synthetic advisory with no published fix version."
+        }
+      ]
+    },
+    {
+      "name": "reportlab",
+      "version": "3.6.9",
+      "skip_reason": null,
+      "vulns": [
+        {
+          "id": "PYSEC-2099-000003",
+          "fix_versions": [
+            "3.6.13"
+          ],
+          "aliases": [],
+          "description": "Third synthetic advisory for the reportlab fixture entry."
+        }
+      ]
+    }
+  ],
+  "fixes": []
+}

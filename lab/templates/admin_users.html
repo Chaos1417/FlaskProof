@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Admin users{% endblock %}
+{% block content %}
+<h2>ADMIN-USERS-MARKER</h2>
+<ul>{% for user in users %}<li>{{ user.username }} ({{ user.role }})</li>{% endfor %}</ul>
+{% endblock %}

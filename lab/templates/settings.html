@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<h2>Settings</h2>
+<p>Current email: {{ email }}</p>
+<form method="post" action="/settings/email">
+  <label>Email <input name="email" value="{{ email }}"></label>
+  {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endif %}
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

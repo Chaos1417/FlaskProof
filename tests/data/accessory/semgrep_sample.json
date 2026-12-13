@@ -1,0 +1,124 @@
+{
+  "version": "1.60.1",
+  "results": [
+    {
+      "check_id": "flaskproof.flask-debug-true",
+      "path": "lab/app.py",
+      "start": {
+        "line": 10,
+        "col": 1,
+        "offset": 214
+      },
+      "end": {
+        "line": 10,
+        "col": 48,
+        "offset": 261
+      },
+      "extra": {
+        "engine_kind": "OSS",
+        "fingerprint": "abcdefabcdefabcd",
+        "is_ignored": false,
+        "lines": "app.run(host=\"127.0.0.1\", port=5000, debug=True)",
+        "message": "Flask is started with debug=True. The Werkzeug debugger exposes source code and an interactive console to anyone who can reach the port.",
+        "metadata": {
+          "category": "security",
+          "confidence": "HIGH",
+          "cwe": "CWE-489: Active Debug Code",
+          "owasp": "A05:2021 - Security Misconfiguration",
+          "technology": [
+            "flask"
+          ]
+        },
+        "metavars": {
+          "$APP": {
+            "abstract_content": "app",
+            "end": {
+              "col": 4,
+              "line": 10,
+              "offset": 217
+            },
+            "start": {
+              "col": 1,
+              "line": 10,
+              "offset": 214
+            }
+          }
+        },
+        "severity": "ERROR",
+        "validation_state": "NO_VALIDATOR"
+      }
+    },
+    {
+      "check_id": "flaskproof.redirect-from-request",
+      "path": "lab/routes_files.py",
+      "start": {
+        "line": 57,
+        "col": 5,
+        "offset": 1830
+      },
+      "end": {
+        "line": 57,
+        "col": 44,
+        "offset": 1869
+      },
+      "extra": {
+        "engine_kind": "OSS",
+        "fingerprint": "abcabcabcabcabca",
+        "is_ignored": false,
+        "lines": "return redirect(request.args.get(\"goto\"))",
+        "message": "A redirect target comes straight from the request, so an attacker can send a victim to any external site.",
+        "metadata": {
+          "category": "security",
+          "confidence": "MEDIUM",
+          "cwe": "CWE-601: URL Redirection to Untrusted Site",
+          "technology": [
+            "flask"
+          ]
+        },
+        "metavars": {},
+        "severity": "WARNING",
+        "validation_state": "NO_VALIDATOR"
+      }
+    },
+    {
+      "check_id": "flaskproof.jinja-safe-filter",
+      "path": "lab/templates/guestbook.html",
+      "start": {
+        "line": 24,
+        "col": 18,
+        "offset": 705
+      },
+      "end": {
+        "line": 24,
+        "col": 30,
+        "offset": 717
+      },
+      "extra": {
+        "engine_kind": "GENERIC",
+        "fingerprint": "0123012301230123",
+        "is_ignored": false,
+        "lines": "<p>{{ entry.text | safe }}</p>",
+        "message": "A Jinja value is rendered with the safe filter, which disables HTML escaping for that expression.",
+        "metadata": {
+          "category": "security",
+          "confidence": "MEDIUM",
+          "cwe": "CWE-79: Improper Neutralization of Input During Web Page Generation"
+        },
+        "metavars": {},
+        "severity": "INFO",
+        "validation_state": "NO_VALIDATOR"
+      }
+    }
+  ],
+  "errors": [],
+  "paths": {
+    "scanned": [
+      "lab/app.py",
+      "lab/routes_files.py",
+      "lab/templates/guestbook.html"
+    ],
+    "skipped": []
+  },
+  "interfile_languages_used": [],
+  "skipped_rules": []
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "name": "flask",
+    "version": "2.0.1",
+    "vulns": [
+      {
+        "id": "CVE-2099-0007",
+        "fix_versions": [
+          "2.3.2"
+        ],
+        "aliases": [],
+        "description": "Synthetic advisory in the legacy top-level list output format."
+      }
+    ]
+  },
+  {
+    "name": "reportlab",
+    "version": "3.6.9",
+    "vulns": []
+  }
+]

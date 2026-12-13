@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Promo{% endblock %}
+{% block content %}{% if vulnerable %}<div class="banner" data-code={{ code|safe }}>Promo</div>{% else %}<div class="banner" data-code="{{ code }}">Promo</div>{% endif %}{% endblock %}

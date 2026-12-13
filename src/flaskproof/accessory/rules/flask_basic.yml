@@ -1,0 +1,153 @@
+rules:
+  - id: flaskproof.flask-debug-true
+    languages:
+      - python
+    severity: ERROR
+    message: >-
+      Flask is started with debug=True. The Werkzeug debugger exposes source
+      code and an interactive console to anyone who can reach the port. Set
+      debug from configuration and never enable it on a reachable interface.
+    metadata:
+      category: security
+      technology:
+        - flask
+      cwe: "CWE-489: Active Debug Code"
+      owasp: "A05:2021 - Security Misconfiguration"
+      confidence: HIGH
+      references:
+        - docs/specs/S08_accessory.md
+    patterns:
+      - pattern-either:
+          - pattern: $APP.run(..., debug=True, ...)
+          - pattern: flask.run(..., debug=True, ...)
+          - pattern: $APP.run(debug=True)
+
+  - id: flaskproof.render-template-string-user-input
+    languages:
+      - python
+    severity: ERROR
+    message: >-
+      render_template_string is called with request data. The template itself is
+      attacker controlled, which is server-side template injection and cannot be
+      fixed by escaping. Load a template file and pass values as context only.
+    metadata:
+      category: security
+      technology:
+        - flask
+        - jinja2
+      cwe: "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine"
+      owasp: "A03:2021 - Injection"
+      confidence: HIGH
+      references:
+        - docs/specs/S08_accessory.md
+    patterns:
+      - pattern-either:
+          - pattern: render_template_string(request.$FIELD, ...)
+          - pattern: render_template_string(request.$FIELD[$KEY], ...)
+          - pattern: render_template_string(request.$FIELD.get(...), ...)
+          - pattern: flask.render_template_string(request.$FIELD, ...)
+
+  - id: flaskproof.jinja-safe-filter
+    languages:
+      - generic
+    severity: WARNING
+    message: >-
+      A Jinja value is rendered with the safe filter, which disables HTML
+      escaping for that expression and turns stored or reflected data into
+      script execution. Escape at render time or clean with an allowlist.
+    metadata:
+      category: security
+      technology:
+        - jinja2
+      cwe: "CWE-79: Improper Neutralization of Input During Web Page Generation"
+      owasp: "A03:2021 - Injection"
+      confidence: MEDIUM
+      references:
+        - docs/specs/S08_accessory.md
+    paths:
+      include:
+        - "*.html"
+        - "*.jinja"
+        - "*.jinja2"
+        - "*.j2"
+    pattern-regex: '\|\s*safe\b'
+
+  - id: flaskproof.subprocess-shell-true
+    languages:
+      - python
+    severity: ERROR
+    message: >-
+      A subprocess is started with shell=True, so the operating system shell
+      interprets the command line and metacharacters in any interpolated value
+      become command injection. Pass an argument list and keep shell=False.
+    metadata:
+      category: security
+      technology:
+        - python
+      cwe: "CWE-78: Improper Neutralization of Special Elements used in an OS Command"
+      owasp: "A03:2021 - Injection"
+      confidence: HIGH
+      references:
+        - SECURITY_POLICY.md
+    patterns:
+      - pattern-either:
+          - pattern: subprocess.run(..., shell=True, ...)
+          - pattern: subprocess.Popen(..., shell=True, ...)
+          - pattern: subprocess.call(..., shell=True, ...)
+          - pattern: subprocess.check_output(..., shell=True, ...)
+          - pattern: subprocess.check_call(..., shell=True, ...)
+
+  - id: flaskproof.sql-string-building
+    languages:
+      - python
+    severity: ERROR
+    message: >-
+      SQL text is assembled with formatting, concatenation or an f-string before
+      it reaches execute, so a value can change the query structure. Bind values
+      with placeholders and pass them as the parameter sequence.
+    metadata:
+      category: security
+      technology:
+        - python
+        - sqlite
+      cwe: "CWE-89: Improper Neutralization of Special Elements used in an SQL Command"
+      owasp: "A03:2021 - Injection"
+      confidence: MEDIUM
+      references:
+        - docs/specs/S03_detectors_injection.md
+    patterns:
+      - pattern-either:
+          - pattern: $CURSOR.execute(f"...", ...)
+          - pattern: $CURSOR.execute("..." % (...), ...)
+          - pattern: $CURSOR.execute("..." % $VALUE, ...)
+          - pattern: $CURSOR.execute("..." + $VALUE, ...)
+          - pattern: $CURSOR.execute("...".format(...), ...)
+          - pattern: $DB.execute(f"...", ...)
+          - pattern: $DB.execute("..." + $VALUE, ...)
+          - pattern: $DB.executescript(...)
+
+  - id: flaskproof.redirect-from-request
+    languages:
+      - python
+    severity: WARNING
+    message: >-
+      A redirect target comes straight from the request, so an attacker can send
+      a victim to any external site. Validate the destination against an
+      allowlist of local paths before redirecting.
+    metadata:
+      category: security
+      technology:
+        - flask
+      cwe: "CWE-601: URL Redirection to Untrusted Site"
+      owasp: "A01:2021 - Broken Access Control"
+      confidence: MEDIUM
+      references:
+        - docs/specs/S03_detectors_injection.md
+    patterns:
+      - pattern-either:
+          - pattern: redirect(request.args.get(...), ...)
+          - pattern: redirect(request.args[$KEY], ...)
+          - pattern: redirect(request.form[$KEY], ...)
+          - pattern: redirect(request.values.get(...), ...)
+          - pattern: redirect(request.url, ...)
+          - pattern: redirect(request.referrer, ...)

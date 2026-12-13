@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Echo diagnostic{% endblock %}
+{% block content %}<h2>Echo diagnostic</h2>{% if error %}<p>{{ error }}</p>{% else %}<pre>{{ output }}</pre>{% endif %}{% endblock %}

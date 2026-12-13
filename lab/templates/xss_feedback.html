@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Feedback{% endblock %}
+{% block content %}<h2>Feedback</h2><form method="get"><label for="topic">Topic</label>{% if vulnerable %}<input id="topic" name="topic" value="{{ topic|safe }}">{% else %}<input id="topic" name="topic" value="{{ topic }}">{% endif %}<button type="submit">Send</button></form>{% endblock %}

@@ -1,0 +1,72 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #172033;
+  background: #f4f7fb;
+}
+
+header {
+  padding: 1rem 1.5rem;
+  color: #ffffff;
+  background: #243b53;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  border-bottom: 1px solid #9fb3c8;
+}
+
+main {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: #ffffff;
+  border: 1px solid #d9e2ec;
+}
+
+form {
+  display: grid;
+  max-width: 36rem;
+  gap: 0.65rem;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+textarea {
+  padding: 0.55rem;
+  border: 1px solid #bcccdc;
+}
+
+button {
+  width: fit-content;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 1rem;
+  background: #f0f4f8;
+}
+
+.banner {
+  padding: 1rem;
+  background: #d9e2ec;
+}

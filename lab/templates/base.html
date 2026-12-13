@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}FlaskProof Lab{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <header>
+      <h1>FlaskProof Authorized Lab</h1>
+      <nav aria-label="Lab pages">
+        <a href="/">Home</a>
+        <a href="/item?id=1">Item</a>
+        <a href="/products?category=books">Products</a>
+        <a href="/search?q=lamp">Search</a>
+        <a href="/users/lookup">User lookup</a>
+        <a href="/articles?author=alice">Articles</a>
+        <a href="/profile/view?uid=1">Public profile</a>
+        <a href="/greet?name=visitor">Greet</a>
+        <a href="/feedback?topic=demo">Feedback</a>
+        <a href="/promo?code=demo">Promo</a>
+        <a href="/guestbook">Guestbook</a>
+        <a href="/files?name=readme.txt">Files</a>
+        <a href="/download?file=readme.txt">Download</a>
+        <a href="/goto?url=/home">Goto</a>
+        <a href="/leave?target=/home">Leave</a>
+        <a href="/diag/echo?msg=hello">Echo</a>
+        <a href="/echo-safe?msg=hello">Echo safe</a>
+        <a href="/blocked?q=hello">Blocked</a>
+        <a href="/login">Login</a>
+        <a href="/profile">Profile</a>
+        <a href="/settings">Settings</a>
+        <a href="/profile/secure-form">Secure form</a>
+        <a href="/orders/1">Order 1</a>
+        <a href="/orders/2">Order 2</a>
+        <a href="/documents/view?doc_id=3">Document 3</a>
+        <a href="/documents/view?doc_id=7">Document 7</a>
+        <a href="/admin/users">Admin users</a>
+        <a href="/admin/public-status">Admin public status</a>
+        <a href="/api/profile">API profile</a>
+        <a href="/api/public">API public</a>
+        <a href="/report?n=10">Report</a>
+        <a href="/about">About</a>
+        <a href="/status">Status</a>
+        <a href="/help/errors">Help errors</a>
+        <a href="/ticker">Ticker</a>
+        <a href="/slow">Slow</a>
+        <a href="/home">Home alias</a>
+      </nav>
+    </header>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>
